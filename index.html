@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo · Radar de Nichos</title>
+  <meta name="description" content="Radar de Nichos da Nexo: os melhores nichos e cidades do Brasil para vender site e sistema a quem ainda não tem presença digital. Mais conversão, menos não." />
+  <meta name="theme-color" content="#022C22" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:title" content="Nexo · Radar de Nichos" />
+  <meta property="og:description" content="Os melhores nichos e cidades do Brasil para vender site e sistema. Mais conversão, menos não." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="bg-grad"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img src="assets/logo-white.png" alt="Nexo" />
+      <span class="brand-text"><strong>Nexo</strong><small>Radar de Nichos</small></span>
+    </a>
+    <span class="updated" id="updated"></span>
+  </header>
+
+  <main id="top">
+    <section class="hero reveal">
+      <span class="eyebrow">INTELIGÊNCIA DE PROSPECÇÃO</span>
+      <h1>Onde vale mais a pena<br><span class="grad-text">oferecer hoje.</span></h1>
+      <p class="lede">Os nichos e as cidades do Brasil com mais demanda por site e sistema — para você fechar mais e tomar menos “não”.</p>
+      <div class="focus-card" id="focus"></div>
+    </section>
+
+    <section class="step reveal" id="step-niche">
+      <div class="step-head"><span class="step-num">1</span><h2>Escolha o nicho</h2></div>
+      <p class="step-sub">Ordenados por oportunidade (demanda + quem não tem site + facilidade de venda).</p>
+      <div class="niche-grid" id="niche-grid"></div>
+    </section>
+
+    <section class="step reveal is-locked" id="step-state">
+      <div class="step-head"><span class="step-num">2</span><h2>Escolha o estado</h2></div>
+      <div id="niche-summary" class="niche-summary"></div>
+      <p class="step-sub">Estados em destaque <span class="star">★</span> são onde esse nicho tende a render mais. Mas todo o Brasil está aqui.</p>
+      <div class="uf-grid" id="uf-grid"></div>
+    </section>
+
+    <section class="step reveal is-locked" id="step-city">
+      <div class="step-head"><span class="step-num">3</span><h2>Melhores cidades</h2></div>
+      <p class="step-sub" id="city-sub"></p>
+      <div class="city-list" id="city-list"></div>
+    </section>
+
+    <section class="step reveal" id="step-rank">
+      <div class="step-head"><span class="step-num">★</span><h2>Ranking completo</h2></div>
+      <p class="step-sub">A lista inteira para consultar quando quiser mudar o foco.</p>
+      <div class="rank-list" id="rank-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <details class="sources">
+      <summary>Como é calculado e fontes</summary>
+      <p>Nota de 0 a 100 combinando <strong>demanda</strong> por site/sistema, quão comum é <strong>não ter site</strong> (gap fácil de achar no Maps) e <strong>facilidade/valor da venda</strong>. É indicação de mercado por pesquisa pública — use como prioridade de prospecção, não como número exato. Cidades ordenadas por porte de mercado (população/economia), incluindo o interior.</p>
+      <ul id="sources-list"></ul>
+    </details>
+    <p class="footer-brand">Grandes negócios começam com boas ideias. <strong>Nexo</strong></p>
+  </footer>
+
+  <a class="back-top" href="#top" aria-label="Voltar ao topo">↑</a>
+
+  <script src="assets/data-niches.js"></script>
+  <script src="assets/data-cities.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

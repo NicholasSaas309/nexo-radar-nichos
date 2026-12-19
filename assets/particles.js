@@ -1,6 +1,7 @@
 /* Rede de partículas — fundo do hero.
    Partículas à deriva, ligadas por linhas finas quando próximas; o cursor as atrai.
-   Porte vanilla (sem React/Tailwind) do componente ParticlesNetwork, nas cores do Nexo. */
+   Porte vanilla (sem React/Tailwind) do componente ParticlesNetwork, nas cores do Nexo.
+   O tamanho é medido a cada quadro: funciona mesmo se o hero ainda não tinha altura no load. */
 (function () {
   function mount(host) {
     var canvas = host.querySelector('.hero-particles');
@@ -14,19 +15,12 @@
     var density = 0.00018;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var w = 0, h = 0, frame = 0;
-    var mouse = { x: -9999, y: -9999 };
+    var w = 0, h = 0;
     var dots = [];
+    var mouse = { x: -9999, y: -9999 };
 
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = host.clientWidth;
-      h = host.clientHeight;
-      if (!w || !h) return;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.max(30, Math.round(w * h * density));
+    function build() {
+      var count = Math.max(40, Math.round(w * h * density));
       dots = [];
       for (var i = 0; i < count; i++) {
         dots.push({
@@ -39,7 +33,24 @@
       }
     }
 
-    function draw() {
+    // Mede o hero; se mudou de tamanho, redimensiona o canvas e recria as partículas.
+    function syncSize() {
+      var r = host.getBoundingClientRect();
+      var nw = Math.round(r.width), nh = Math.round(r.height);
+      if (!nw || !nh) return false;
+      if (nw !== w || nh !== h) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = nw; h = nh;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        build();
+        return true;
+      }
+      return false;
+    }
+
+    function render() {
       ctx.clearRect(0, 0, w, h);
       for (var k = 0; k < dots.length; k++) {
         var d = dots[k];
@@ -67,22 +78,25 @@
         ctx.arc(p.x, p.y, p.g ? 2.2 : 1.8, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (!reduced) frame = requestAnimationFrame(draw);
     }
 
-    function onMove(e) {
+    function loop() {
+      var changed = syncSize();
+      if (w && h) {
+        if (!reduced) render();      // animação normal
+        else if (changed) render();  // "reduzir movimento": desenha estático e só refaz ao mudar de tamanho
+      }
+      requestAnimationFrame(loop);
+    }
+
+    host.addEventListener('pointermove', function (e) {
       var r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
-    }
-    function onLeave() { mouse.x = mouse.y = -9999; }
+    });
+    host.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
 
-    resize();
-    draw();
-    if (window.ResizeObserver) { var ro = new ResizeObserver(resize); ro.observe(host); }
-    else window.addEventListener('resize', resize);
-    host.addEventListener('pointermove', onMove);
-    host.addEventListener('pointerleave', onLeave);
+    requestAnimationFrame(loop);
   }
 
   function init() {

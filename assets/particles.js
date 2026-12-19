@@ -11,7 +11,7 @@
     var line = '52, 211, 153';   // esmeralda (--primary-2) para as linhas
     var dot = '52, 211, 153';    // esmeralda para os pontos
     var gold = '227, 195, 107';  // dourado (--gold) para um pingo de brilho
-    var density = 0.00012;
+    var density = 0.00018;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var w = 0, h = 0, frame = 0;
@@ -52,9 +52,9 @@
       for (var i = 0; i < dots.length; i++) {
         for (var j = i + 1; j < dots.length; j++) {
           var a = dots[i], b = dots[j], ld = Math.hypot(a.x - b.x, a.y - b.y);
-          if (ld < 120) {
-            ctx.strokeStyle = 'rgba(' + line + ', ' + (0.3 * (1 - ld / 120)) + ')';
-            ctx.lineWidth = 1;
+          if (ld < 130) {
+            ctx.strokeStyle = 'rgba(' + line + ', ' + (0.5 * (1 - ld / 130)) + ')';
+            ctx.lineWidth = 1.1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -62,9 +62,9 @@
           }
         }
         var p = dots[i];
-        ctx.fillStyle = 'rgba(' + (p.g ? gold : dot) + ', ' + (p.g ? 0.95 : 0.85) + ')';
+        ctx.fillStyle = 'rgba(' + (p.g ? gold : dot) + ', ' + (p.g ? 1 : 0.95) + ')';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.g ? 1.9 : 1.5, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.g ? 2.2 : 1.8, 0, Math.PI * 2);
         ctx.fill();
       }
       if (!reduced) frame = requestAnimationFrame(draw);

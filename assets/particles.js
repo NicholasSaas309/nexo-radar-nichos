@@ -13,7 +13,6 @@
     var dot = '52, 211, 153';    // esmeralda para os pontos
     var gold = '227, 195, 107';  // dourado (--gold) para um pingo de brilho
     var density = 0.00018;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var w = 0, h = 0;
     var dots = [];
@@ -81,11 +80,8 @@
     }
 
     function loop() {
-      var changed = syncSize();
-      if (w && h) {
-        if (!reduced) render();      // animação normal
-        else if (changed) render();  // "reduzir movimento": desenha estático e só refaz ao mudar de tamanho
-      }
+      syncSize();
+      if (w && h) render();          // anima sempre: deriva + atração pelo cursor
       requestAnimationFrame(loop);
     }
 
